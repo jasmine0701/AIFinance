@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232F6FED%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2720%27 fill=%27white%27 text-anchor=%27middle%27%3EF%3C/text%3E%3C/svg%3E">
+<title>FinGuard — Комплексная проверка кредитной заявки</title>
+<style>
+/* Те же переменные и стили, что на главной странице FinGuard (controller/static/index.html) */
+:root{--navy:#0C1E3E;--blue:#2F6FED;--blue-dark:#1F4FC4;--blue-soft:#EAF1FE;--bg:#fff;--bg-soft:#F6F9FD;--text:#16213A;--muted:#66748F;--line:#E6ECF5;--green:#16A34A;--green-bg:#E9F8EE;--orange:#E08A1E;--orange-bg:#FDF3E2;--red:#E14B4B;--red-bg:#FCEBEB;--gray-bg:#EEF1F6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+button,input{font:inherit}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:50}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--navy);text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.nav-links{display:flex;gap:28px}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.hero{padding:60px 0 44px;background:radial-gradient(circle at 80% 20%,#edf4ff 0,transparent 32%),linear-gradient(180deg,#fff,#f8fbff)}
+.eyebrow{display:inline-flex;padding:7px 12px;background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:46px;line-height:1.07;letter-spacing:-1.6px;margin:0 0 18px;color:var(--navy);max-width:880px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.65;max-width:820px;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--navy);font-size:15px;margin-right:4px}
+.btn{border:0;cursor:pointer;border-radius:10px;padding:13px 20px;font-weight:700;transition:.2s;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
+section{padding:60px 0}
+.section-head{text-align:center;max-width:760px;margin:0 auto 34px}
+.section-head h2{margin:0 0 12px;color:var(--navy);font-size:34px;letter-spacing:-.7px}
+.section-head p{margin:0;color:var(--muted);line-height:1.6}
+.upload-section{background:var(--bg-soft)}
+.upload-card{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 12px 40px rgba(20,45,90,.06)}
+.upload-title{font-size:22px;font-weight:800;margin-bottom:8px}
+.upload-subtitle{color:var(--muted);line-height:1.5;margin-bottom:22px}
+.upload-zone{display:block;border:2px dashed #cbd6e7;border-radius:16px;padding:32px 25px;text-align:center;transition:.2s;background:#fbfdff;cursor:pointer}
+.upload-zone.dragover,.upload-zone.has{border-color:var(--blue);background:var(--blue-soft)}
+.upload-icon{width:52px;height:52px;border-radius:14px;background:var(--blue-soft);color:var(--blue);margin:0 auto 15px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.upload-zone strong{display:block;font-size:16px;margin-bottom:7px}
+.upload-zone small{color:var(--muted)}
+.file-button{display:inline-block;margin-top:16px;padding:11px 17px;border-radius:9px;background:var(--blue);color:#fff;font-weight:700}
+#file{display:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.row .btn{flex:1;text-align:center}
+.analyze-btn{width:100%;padding:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
+.analyze-btn:hover{background:var(--blue-dark)}
+.demo-title{font-size:16px;font-weight:800;margin:28px 0 6px}
+.demo-sub{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:12px}
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.demo{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f8fafd}
+.demo b{font-size:14px;color:var(--navy)}
+.demo a{font-size:12px;color:var(--muted)}
+.demo button{flex:none;padding:8px 14px;font-size:13px;border-radius:9px}
+.loading{display:none;margin-top:18px;padding:16px;background:#f7f9fc;border-radius:12px;color:var(--blue);font-weight:700}
+.error-box{display:none;margin-top:18px;padding:16px;border-radius:12px;background:var(--red-bg);color:#9b2424;border:1px solid #f2c2c2;white-space:pre-wrap;line-height:1.5;font-size:13px}
+#result{display:none}
+.result-wrapper{max-width:1100px;margin:auto}
+.company-result{border:1px solid var(--line);border-radius:18px;background:#fff;padding:26px;box-shadow:0 8px 30px rgba(20,45,90,.05)}
+.company-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.company-name{font-size:24px;font-weight:800;color:var(--navy)}
+.company-sub{color:var(--muted);font-size:13px;margin-top:5px}
+.company-score{display:flex;align-items:center;gap:14px}
+.score{font-size:42px;font-weight:900;color:var(--navy)}
+.badge{display:inline-block;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.badge-low{background:var(--green-bg);color:var(--green)}
+.badge-medium{background:var(--orange-bg);color:var(--orange)}
+.badge-high{background:var(--red-bg);color:var(--red)}
+.scale{position:relative;height:10px;border-radius:6px;margin:4px 0 6px;background:linear-gradient(90deg,#4ade80 0 25%,#fbbf24 25% 55%,#f87171 55% 100%)}
+.scale i{position:absolute;top:-5px;width:4px;height:20px;background:var(--navy);border-radius:2px;transform:translateX(-2px)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:20px}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric{padding:15px;border-radius:12px;background:#f8fafd;border:1px solid var(--line)}
+.metric-label{color:var(--muted);font-size:12px;margin-bottom:6px}
+.metric-value{font-weight:800;font-size:20px;color:var(--navy)}
+.metric-sub{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+.result-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.result-box{border:1px solid var(--line);border-radius:12px;padding:17px}
+.result-box h4{margin:0 0 12px;font-size:15px}
+.result-box ol,.result-box ul{padding-left:19px;margin:0}
+.result-box li{margin:7px 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.pos td{padding:5px 10px 5px 0;font-size:13.5px;color:var(--muted)} .pos td:last-child{font-weight:800;color:var(--navy);text-align:right}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+.warnline{background:var(--orange-bg);color:#9a5a0c;border-radius:12px;padding:12px 15px;margin-bottom:18px;font-size:13.5px}
+.group{margin-top:26px}
+.group-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.group-h h3{margin:0;font-size:16px;color:var(--navy)}
+.chips{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.check{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden;background:#fff}
+.check summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:84px 36px 1fr auto;gap:10px;align-items:center;padding:12px 14px}
+.check summary::-webkit-details-marker{display:none}
+.check[open] summary{background:#f8fafd}
+.st{font-size:11.5px;font-weight:800;text-align:center;border-radius:999px;padding:4px 0}
+.PASS{background:var(--green-bg);color:var(--green)} .WARN{background:var(--orange-bg);color:var(--orange)}
+.FAIL{background:var(--red-bg);color:var(--red)} .SKIP{background:var(--gray-bg);color:var(--muted)}
+.chips .st{padding:3px 10px}
+.cid{font-weight:800;color:var(--muted);font-size:13px}
+.ttl b{display:block;font-size:14px;color:var(--text)} .ttl span{font-size:13px;color:var(--muted)}
+.pts{font-size:12px;color:var(--muted);white-space:nowrap}
+.crit{font-size:10.5px;color:var(--red);border:1px solid #f3c1c1;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle;font-weight:700}
+.det{padding:6px 16px 14px 144px;font-size:13.5px;line-height:1.5}
+.det ul{padding-left:16px;margin:4px 0}
+.act{margin-top:6px;color:var(--blue-dark);font-weight:600}
+.raw-response{margin-top:18px}
+.raw-response summary{cursor:pointer;color:var(--muted);font-size:13px}
+.raw-response pre{white-space:pre-wrap;overflow:auto;max-height:420px;background:#0c1e3e;color:#eaf1fe;padding:15px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{padding:20px;border:1px solid var(--line);border-radius:16px}
+.step-number{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-weight:900;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:15px}
+.step p{color:var(--muted);line-height:1.5;margin:0;font-size:13px}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:center}
+.stp .n{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;background:var(--blue-soft);color:var(--blue);flex:none}
+.stp b{display:block;font-size:14px;color:var(--navy)} .stp span{font-size:12.5px;color:var(--muted)}
+.stp.ok .n{background:var(--green-bg);color:var(--green)} .stp.warn .n{background:var(--orange-bg);color:var(--orange)}
+.stp.bad .n{background:var(--red-bg);color:var(--red)} .stp.off{opacity:.55}
+.decision{border-radius:18px;padding:22px 24px;margin-bottom:22px;display:flex;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--line)}
+.decision.proceed{background:var(--green-bg);border-color:#bfe8cc} .decision.review{background:var(--orange-bg);border-color:#f3d8a8} .decision.stop{background:var(--red-bg);border-color:#f2c2c2}
+.decision .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.decision .ttl2{font-size:22px;font-weight:800;color:var(--navy);margin:4px 0 6px}
+.decision .why{font-size:13.5px;color:var(--text);line-height:1.5;max-width:720px}
+.decision .lim{text-align:right;flex:none} .decision .lim .v{font-size:30px;font-weight:900;color:var(--navy)}
+.step-title{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.step-title .n{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.step-title h3{margin:0;font-size:20px;color:var(--navy)}
+.step2{margin-top:22px}
+.offbox{border:1px dashed #cbd6e7;border-radius:14px;padding:18px;color:var(--muted);background:#fbfdff;font-size:14px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:900px){.hero h1{font-size:36px}.metrics-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.result-columns{grid-template-columns:1fr}.det{padding-left:16px}}
+@media(max-width:600px){.container{width:calc(100% - 24px)}.nav-links{display:none}.metrics-grid,.steps{grid-template-columns:1fr}.company-top{flex-direction:column;align-items:flex-start}.check summary{grid-template-columns:76px 30px 1fr}.pts{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="/"><div class="logo-mark">F</div>FinGuard</a>
+    <nav class="nav-links">
+      <a href="/#analysis">Анализ</a>
+      <a href="/#how">Как работает</a>
+      <a href="/#results">Результаты</a>
+      <a href="/antifraud" class="active">Комплексная проверка</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">AI · Antifraud · Credit Risk</div>
+    <h1>Комплексная проверка <span>кредитной заявки</span> бизнеса</h1>
+    <p>Один пакет документов — два шага анализа. Сначала FinGuard проверяет, можно ли доверять отчётности заёмщика: сверяет её между собой, с учётом в 1С, банковской выпиской и декларацией по КПН. Затем по проверенным цифрам оценивает кредитный риск и рассчитывает лимит. По недостоверной отчётности лимит не выдаётся.</p>
+    <div class="pills">
+      <div class="pill"><b>1</b>загрузка документов</div>
+      <div class="pill"><b>27</b>проверок достоверности</div>
+      <div class="pill"><b>5</b>уровней сверки</div>
+      <div class="pill"><b>ПОС</b>расчёт потребности в оборотных средствах</div>
+      <div class="pill"><b>ML</b>оценка кредитного риска и PD</div>
+    </div>
+  </div>
+</section>
+
+<section class="upload-section" id="check">
+  <div class="container">
+    <div class="section-head">
+      <h2>Проверка кредитной заявки</h2>
+      <p>Один Excel-файл по шаблону: заявка, Баланс/ОПиУ/ОДДС за 2–3 года, банковская выписка за 12 месяцев, ОСВ, расшифровки и карточки счетов из 1С, реестр контрактов. Обязательны только заявка и отчётность.</p>
+    </div>
+    <div class="upload-card">
+      <div class="upload-title">Отчётность заёмщика</div>
+      <div class="upload-subtitle">Чем больше документов загружено, тем больше проверок выполнит система.</div>
+      <label class="upload-zone" id="drop">
+        <div class="upload-icon">↑</div>
+        <strong id="fname">Перетащите файл сюда</strong>
+        <small>.xlsx по шаблону FinGuard</small><br>
+        <span class="file-button">Выбрать файл →</span>
+        <input type="file" id="file" accept=".xlsx,.xls">
+      </label>
+      <div class="row">
+        <button class="btn btn-primary analyze-btn" id="go">Запустить проверку</button>
+        <a class="btn btn-secondary" href="/antifraud/api/template">Скачать шаблон</a>
+      </div>
+      <div class="error-box" id="err"></div>
+      <div class="demo-title">Демонстрационные заявки</div>
+      <div class="demo-sub">Обезличенные синтетические данные оптовой компании за 2018–2019 гг. В заявках 3–6 отчётность намеренно фальсифицирована, чтобы показать работу проверок.</div>
+      <div class="demos" id="demos"></div>
+      <div class="loading" id="spin">Шаг 1: проверяем достоверность отчётности… Шаг 2: оцениваем кредитный риск…</div>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="container result-wrapper">
+    <div class="decision" id="decision"><div><div class="lbl">Итоговое решение</div><div class="ttl2" id="dtitle"></div><div class="why" id="dwhy"></div></div>
+      <div class="lim"><div class="lbl">Лимит</div><div class="v" id="dlimit"></div></div></div>
+    <div class="stepper">
+      <div class="stp" id="s1"><div class="n">1</div><div><b>Проверка достоверности</b><span id="s1t"></span></div></div>
+      <div class="stp" id="s2"><div class="n">2</div><div><b>Оценка кредитного риска</b><span id="s2t"></span></div></div>
+      <div class="stp" id="s3"><div class="n">3</div><div><b>Решение и лимит</b><span id="s3t"></span></div></div>
+    </div>
+    <div class="company-result">
+      <div class="step-title"><div class="n">1</div><h3>Проверка достоверности отчётности</h3></div>
+      <div class="company-top">
+        <div><div class="company-name" id="rtitle"></div><div class="company-sub" id="rmeta"></div></div>
+        <div class="company-score"><div class="score" id="risk"></div><span class="badge" id="verdict"></span></div>
+      </div>
+      <div class="scale"><i id="marker"></i></div>
+      <div class="ticks"><span>0 · продолжать</span><span>25 · доп. проверка</span><span>55 · остановить</span><span>100</span></div>
+      <div class="warnline" id="missing" style="display:none"></div>
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-label">Риск фальсификации</div><div class="metric-value" id="risk2"></div><div class="metric-sub" id="verdict2"></div></div>
+        <div class="metric"><div class="metric-label">Сработавшие проверки</div><div class="metric-value" id="cnt"></div><div class="metric-sub" id="cntsub"></div></div>
+        <div class="metric"><div class="metric-label">Потребность в оборотных средствах</div><div class="metric-value" id="pos"></div><div class="metric-sub" id="possub"></div></div>
+        <div class="metric"><div class="metric-label">Рекомендуемый лимит</div><div class="metric-value" id="limit"></div><div class="metric-sub" id="limitsub"></div></div>
+      </div>
+      <div class="result-columns">
+        <div class="result-box"><h4>Что запросить у заёмщика до решения</h4><ol id="actions"></ol></div>
+        <div class="result-box"><h4>Расчёт ПОС</h4><table class="pos" id="postable"></table>
+          <div class="hint">ПОС = Итоговые затраты / 365 × Финансовый цикл − СОК; фин. цикл = оборот ТМЗ + оборот ДЗ − оборот КЗ; СОК = текущие активы − текущие обязательства.</div></div>
+      </div>
+      <div id="groups"></div>
+    </div>
+    <div class="company-result step2">
+      <div class="step-title"><div class="n">2</div><h3>Оценка кредитного риска</h3></div>
+      <div id="step2"></div>
+      <details class="raw-response"><summary>Показать полный JSON-ответ API</summary><pre id="json"></pre></details>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head"><h2>Как работает проверка</h2><p>Пять независимых уровней: опытный мошенник может свести баланс, но не может одновременно подделать учёт в 1С, деньги в банке и декларацию в налоговой.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-number">A</div><h3>Три формы</h3><p>Баланс ↔ ОПиУ ↔ ОДДС: деньги, прибыль, капитал, проценты, займы, выручка и закупки с НДС.</p></div>
+      <div class="step"><div class="step-number">B</div><h3>Учёт в 1С</h3><p>Статьи баланса ↔ ОСВ ↔ субсчета ↔ контрагенты, карточки счетов, реестр контрактов.</p></div>
+      <div class="step"><div class="step-number">C</div><h3>Банк и налоги</h3><p>Выручка подтверждена деньгами, скрытые займы в выписке, декларация по КПН.</p></div>
+      <div class="step"><div class="step-number">D</div><h3>Манипуляции</h3><p>Оборачиваемость ДЗ, скачок маржи, прибыль без денег, Beneish M-Score.</p></div>
+      <div class="step"><div class="step-number">E</div><h3>«Рисованные» цифры</h3><p>Закон Бенфорда, круглые суммы, строки, скопированные из прошлого года.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container" id="disc">FinGuard AI · Antifraud · Система показывает сигналы и документы для проверки. Решение принимает кредитный специалист. Все демо-данные синтетические.</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const nf = (x, d=0) => x === null || x === undefined ? '—' : Number(x).toLocaleString('ru-RU', {maximumFractionDigits:d, minimumFractionDigits:d});
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST = {PASS:'норма', WARN:'внимание', FAIL:'тревога', SKIP:'нет данных'};
+const BADGE = {proceed:'badge-low', review:'badge-medium', stop:'badge-high'};
+
+async function loadDemos(){
+  const list = await (await fetch('/antifraud/api/demo')).json();
+  $('demos').innerHTML = list.map(d => `<div class="demo"><div><b>${d.id}. ${esc(d.title)}</b><br><a href="/antifraud/api/demo/${d.id}/file">скачать Excel</a></div><button class="btn btn-primary" data-id="${d.id}">Проверить</button></div>`).join('');
+  $('demos').querySelectorAll('button').forEach(b => b.onclick = () => run(fetch('/antifraud/api/demo/' + b.dataset.id + '/complex')));
+}
+
+const drop = $('drop');
+$('file').onchange = () => { const f = $('file').files[0]; $('fname').textContent = f ? f.name : 'Перетащите файл сюда'; drop.classList.toggle('has', !!f); };
+['dragover','dragenter'].forEach(e => drop.addEventListener(e, ev => {ev.preventDefault(); drop.classList.add('dragover');}));
+drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('dragover'); $('file').files = ev.dataTransfer.files; $('file').onchange(); });
+$('go').onclick = () => {
+  const f = $('file').files[0];
+  if (!f) { showErr('Сначала выберите Excel-файл.'); return; }
+  const fd = new FormData(); fd.append('file', f);
+  run(fetch('/antifraud/api/complex', {method:'POST', body:fd}));
+};
+
+function showErr(m){ $('err').style.display = m ? 'block' : 'none'; $('err').textContent = m || ''; }
+
+async function run(req){
+  showErr(''); $('spin').style.display = 'block';
+  try{
+    const res = await req; const data = await res.json();
+    if (!res.ok) { showErr('Не удалось выполнить проверку:\n' + (data.detail || res.status)); return; }
+    renderAll(data);
+  } catch(e){ showErr('Ошибка соединения: ' + e); }
+  finally{ $('spin').style.display = 'none'; }
+}
+
+const RISK_RU = {LOW:'Низкий', MEDIUM:'Средний', HIGH:'Высокий'};
+const riskBadge = l => ({LOW:'badge-low', MEDIUM:'badge-medium', HIGH:'badge-high'})[String(l||'').toUpperCase()] || 'badge-medium';
+const tenge = x => x === null || x === undefined ? '—' : nf(x) + ' ₸';
+function stp(id, cls, text){ const e = $(id); e.className = 'stp ' + cls; $(id + 't').textContent = text; }
+
+function renderAll(data){
+  const a = data.step1, s2 = data.step2, dc = data.decision;
+  render(a);
+  const d = $('decision'); d.className = 'decision ' + dc.status;
+  $('dtitle').textContent = dc.title; $('dwhy').textContent = dc.basis; $('dlimit').textContent = tenge(dc.limit_tenge);
+  stp('s1', {proceed:'ok', review:'warn', stop:'bad'}[a.verdict], `риск ${nf(a.risk_score,1)} · ${a.verdict_text.toLowerCase()}`);
+  if (s2.available){
+    const m = s2.result || {};
+    stp('s2', String(m.risk_level).toUpperCase() === 'HIGH' ? 'bad' : String(m.risk_level).toUpperCase() === 'MEDIUM' ? 'warn' : 'ok',
+        `риск ${nf(m.overall_risk_score,1)} · PD ${nf(m.pd_12m_percent,1)}%`);
+  } else stp('s2', 'off', s2.skipped ? 'не запускалась' : 'недоступна');
+  stp('s3', {proceed:'ok', review:'warn', stop:'bad'}[dc.status], dc.status === 'stop' ? 'лимит не выдаётся' : 'лимит ' + tenge(dc.limit_tenge));
+  $('step2').innerHTML = s2.available ? step2Html(s2.result || {}, a.company) : `<div class="offbox">${esc(s2.message)}</div>`;
+  $('json').textContent = JSON.stringify(data, null, 2);
+  $('decision').scrollIntoView({behavior:'smooth'});
+}
+
+  const FACTORS = {
+    debt_to_ebitda: 'Высокая долговая нагрузка (Долг / EBITDA)',
+    current_ratio: 'Низкая текущая ликвидность',
+    revenue_growth: 'Слабая динамика выручки',
+    debt_growth: 'Быстрый рост долга',
+    receivables_growth: 'Быстрый рост дебиторской задолженности',
+    profit_margin: 'Низкая рентабельность продаж',
+  };
+  const factorRu = f => {
+    const m = String(f).match(/^([a-z_]+)\s*=\s*(-?[\d.]+)$/i);
+    if (!m || !FACTORS[m[1]]) { const t = String(f); return t.charAt(0).toUpperCase() + t.slice(1); }
+    const v = Number(m[2]);
+    return `${FACTORS[m[1]]} — риск ${v >= 75 ? 'высокий' : 'средний'} (${Math.round(v)} из 100)`;
+  };
+
+function step2Html(c, name){
+  const list = xs => Array.isArray(xs) && xs.length ? '<ul>' + xs.map(x => `<li>${esc(factorRu(x))}</li>`).join('') + '</ul>' : '<div class="hint">Нет данных</div>';
+  return `<div class="company-top"><div><div class="company-name">${esc(c.company_name || name || 'Компания')}</div><div class="company-sub">Модель FinGuard: финансовое здоровье, аномалии, PD</div></div>
+    <div class="company-score"><div class="score">${nf(c.overall_risk_score,1)}</div><span class="badge ${riskBadge(c.risk_level)}">${esc(RISK_RU[String(c.risk_level).toUpperCase()] || c.risk_level || '—')}</span></div></div>
+    <div class="metrics-grid">
+      <div class="metric"><div class="metric-label">Вероятность дефолта, 12 мес.</div><div class="metric-value">${nf(c.pd_12m_percent,1)}%</div></div>
+      <div class="metric"><div class="metric-label">Финансовый риск</div><div class="metric-value">${esc(RISK_RU[String(c.financial_risk).toUpperCase()] || c.financial_risk || '—')}</div></div>
+      <div class="metric"><div class="metric-label">Запрошенный лимит</div><div class="metric-value">${tenge(c.requested_credit_limit)}</div></div>
+      <div class="metric"><div class="metric-label">Лимит по модели</div><div class="metric-value">${tenge(c.recommended_credit_limit)}</div></div>
+    </div>
+    <div class="result-columns"><div class="result-box"><h4>Основные факторы риска</h4>${list(c.top_risk_factors)}</div>
+      <div class="result-box"><h4>Рекомендуемые действия</h4>${list(c.recommended_actions)}</div></div>`;
+}
+
+function render(r){
+  $('result').style.display = 'block';
+  $('rtitle').textContent = r.company || 'Компания';
+  $('rmeta').textContent = `Годы: ${r.years.join(', ')} · цель: ${r.purpose || '—'} · запрошено ${nf(r.requested)} тыс. ₸ · анализ за ${r.elapsed_ms} мс`;
+  $('risk').textContent = nf(r.risk_score, 1);
+  $('risk2').textContent = nf(r.risk_score, 1) + ' / 100';
+  $('verdict2').textContent = r.verdict_text;
+  $('marker').style.left = Math.min(100, r.risk_score) + '%';
+  const v = $('verdict'); v.className = 'badge ' + BADGE[r.verdict]; v.textContent = r.verdict_text;
+  const c = r.counts;
+  $('cnt').textContent = `${c.FAIL + c.WARN} из ${r.checks_total}`;
+  $('cntsub').innerHTML = `<b style="color:var(--red)">${c.FAIL} тревога</b> · <b style="color:var(--orange)">${c.WARN} внимание</b> · ${c.PASS} норма · ${c.SKIP} нет данных`;
+  const w = r.working_capital;
+  $('pos').textContent = !w.available ? '—' : (w.need > 0 ? nf(w.need) + ' тыс. ₸' : 'не требуется');
+  $('possub').textContent = !w.available ? (w.message || '') : (w.need > 0 ? `финансовый цикл ${nf(w.financial_cycle,1)} дн.`
+    : `расчёт ${nf(w.need)} тыс. ₸: собственного оборотного капитала хватает`);
+  $('limit').textContent = nf(r.limit.value) + ' тыс. ₸';
+  $('limitsub').textContent = r.limit.basis;
+  $('missing').style.display = r.missing_documents.length ? 'block' : 'none';
+  $('missing').textContent = r.missing_documents.length ? 'Не предоставлено: ' + r.missing_documents.join(', ') + '. Часть проверок не выполнена.' : '';
+  $('actions').innerHTML = r.actions.length ? r.actions.map(a => `<li>${esc(a)}</li>`).join('') : '<li>Дополнительных документов не требуется.</li>';
+  $('postable').innerHTML = w.available ? [
+    ['Оборот ТМЗ', nf(w.days_inventory,1) + ' дн.'], ['Оборот ДЗ (без НДС)', nf(w.days_receivables,1) + ' дн.'],
+    ['Оборот КЗ (без НДС)', '− ' + nf(w.days_payables,1) + ' дн.'], ['Финансовый цикл', nf(w.financial_cycle,1) + ' дн.'],
+    ['Итоговые затраты за год', nf(w.total_costs) + ' тыс. ₸'], ['Собственный оборотный капитал', nf(w.own_working_capital) + ' тыс. ₸'],
+    ['Потребность (ПОС)', nf(w.need) + ' тыс. ₸']].map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')
+    : `<tr><td>${esc(w.message)}</td></tr>`;
+
+  const all = r.checks.concat([r.pos_check]);
+  $('groups').innerHTML = ['A','B','C','D','E','F'].map(g => {
+    const items = all.filter(x => x.group === g); if (!items.length) return '';
+    const n = s => items.filter(x => x.status === s).length;
+    return `<div class="group"><div class="group-h"><h3>${g}. ${esc(r.groups[g])}</h3>
+      <div class="chips">${n('FAIL')?`<span class="st FAIL">${n('FAIL')} тревога</span>`:''}${n('WARN')?`<span class="st WARN">${n('WARN')} внимание</span>`:''}<span>${n('PASS')} из ${items.length} в норме</span></div></div>
+      ${items.map(x => `<details class="check"${x.status==='FAIL'?' open':''}><summary>
+        <span class="st ${x.status}">${ST[x.status]}</span><span class="cid">${x.id}</span>
+        <span class="ttl"><b>${esc(x.title)}${x.critical?'<span class="crit">критичная</span>':''}</b><span>${esc(x.message)}</span></span>
+        <span class="pts">${x.points ? '+' + nf(x.points,1) + ' б.' : ''}</span></summary>
+        <div class="det">${x.details.length ? '<ul>' + x.details.map(d => `<li>${esc(d)}</li>`).join('') + '</ul>' : ''}
+        ${x.action ? `<div class="act">→ ${esc(x.action)}</div>` : ''}</div></details>`).join('')}</div>`;
+  }).join('');
+}
+loadDemos();
+</script>
+</body>
+</html>

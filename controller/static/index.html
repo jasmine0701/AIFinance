@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232F6FED%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2720%27 fill=%27white%27 text-anchor=%27middle%27%3EF%3C/text%3E%3C/svg%3E">
 <title>FinGuard — AI-аналитика рисков для банков</title>
 <style>
 :root{--navy:#0C1E3E;--blue:#2F6FED;--blue-dark:#1F4FC4;--blue-soft:#EAF1FE;--bg:#fff;--bg-soft:#F6F9FD;--text:#16213A;--muted:#66748F;--line:#E6ECF5;--green:#16A34A;--green-bg:#E9F8EE;--orange:#E08A1E;--orange-bg:#FDF3E2;--red:#E14B4B;--red-bg:#FCEBEB}
@@ -126,6 +127,83 @@ section{padding:75px 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero h1{font-size:42px}.summary-grid,.metrics-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
 @media(max-width:600px){.container{width:calc(100% - 24px)}.nav-links{display:none}.hero{padding-top:50px}.hero h1{font-size:35px}.upload-card{padding:18px}.summary-grid,.metrics-grid,.result-columns{grid-template-columns:1fr}.company-top{align-items:flex-start;flex-direction:column}}
+/* ===== Комплексная проверка (FinGuard Antifraud + оценка кредитного риска) ===== */
+.cx-tabs{display:flex;gap:6px;background:#f1f5fb;border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:22px}
+.cx-tab{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 12px;font-weight:800;color:var(--muted);cursor:pointer}
+.cx-tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(20,45,90,.08)}
+.cx-tab small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+.cx-hidden{display:none!important}
+.cx-zone{display:block;cursor:pointer}
+.cx-zone.has{border-color:var(--blue);background:var(--blue-soft)}
+.cx-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.cx-row .analyze-btn{flex:2;margin-top:0}
+.cx-row .btn{flex:1;text-align:center}
+.cx-demo-title{font-size:15px;font-weight:800;margin:26px 0 4px}
+.cx-demo-sub{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:12px}
+.cx-demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cx-demo{border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f8fafd}
+.cx-demo b{font-size:13.5px;color:var(--navy)} .cx-demo a{font-size:12px;color:var(--muted)}
+.cx-demo button{flex:none;padding:8px 13px;font-size:13px;border-radius:9px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.cx-demo button:hover{background:var(--blue-dark)}
+.cx-loading{display:none;margin-top:18px;padding:16px;background:#f7f9fc;border-radius:12px;color:var(--blue);font-weight:700}
+#cxResult{display:none;padding-top:10px}
+.cx-decision{border-radius:18px;padding:22px 24px;margin-bottom:18px;display:flex;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--line)}
+.cx-decision.proceed{background:var(--green-bg);border-color:#bfe8cc} .cx-decision.review{background:var(--orange-bg);border-color:#f3d8a8} .cx-decision.stop{background:var(--red-bg);border-color:#f2c2c2}
+.cx-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.cx-dtitle{font-size:22px;font-weight:800;color:var(--navy);margin:4px 0 6px}
+.cx-why{font-size:13.5px;line-height:1.5;max-width:720px}
+.cx-lim{text-align:right;flex:none} .cx-lim .cx-v{font-size:30px;font-weight:900;color:var(--navy)}
+.cx-stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.cx-stp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;gap:12px;align-items:center}
+.cx-stp .cx-n{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;background:var(--blue-soft);color:var(--blue);flex:none}
+.cx-stp b{display:block;font-size:14px;color:var(--navy)} .cx-stp span{font-size:12.5px;color:var(--muted)}
+.cx-stp.ok .cx-n{background:var(--green-bg);color:var(--green)} .cx-stp.warn .cx-n{background:var(--orange-bg);color:var(--orange)}
+.cx-stp.bad .cx-n{background:var(--red-bg);color:var(--red)} .cx-stp.off{opacity:.55}
+.cx-steptitle{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.cx-steptitle .cx-n{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.cx-steptitle h3{margin:0;font-size:20px;color:var(--navy)}
+.cx-scale{position:relative;height:10px;border-radius:6px;margin:4px 0 6px;background:linear-gradient(90deg,#4ade80 0 25%,#fbbf24 25% 55%,#f87171 55% 100%)}
+.cx-scale i{position:absolute;top:-5px;width:4px;height:20px;background:var(--navy);border-radius:2px;transform:translateX(-2px)}
+.cx-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:20px}
+.cx-sub{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+.cx-warn{background:var(--orange-bg);color:#9a5a0c;border-radius:12px;padding:12px 15px;margin-bottom:18px;font-size:13.5px}
+.cx-pos td{padding:5px 10px 5px 0;font-size:13.5px;color:var(--muted)} .cx-pos td:last-child{font-weight:800;color:var(--navy);text-align:right}
+.cx-hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+.cx-group{margin-top:26px}
+.cx-group-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.cx-group-h h3{margin:0;font-size:16px;color:var(--navy)}
+.cx-chips{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.cx-check{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden;background:#fff}
+.cx-check summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:84px 36px 1fr auto;gap:10px;align-items:center;padding:12px 14px}
+.cx-check summary::-webkit-details-marker{display:none}
+.cx-check[open] summary{background:#f8fafd}
+.cx-st{font-size:11.5px;font-weight:800;text-align:center;border-radius:999px;padding:4px 0}
+.cx-chips .cx-st{padding:3px 10px}
+.cx-PASS{background:var(--green-bg);color:var(--green)} .cx-WARN{background:var(--orange-bg);color:var(--orange)}
+.cx-FAIL{background:var(--red-bg);color:var(--red)} .cx-SKIP{background:#EEF1F6;color:var(--muted)}
+.cx-cid{font-weight:800;color:var(--muted);font-size:13px}
+.cx-ttl b{display:block;font-size:14px;color:var(--text)} .cx-ttl span{font-size:13px;color:var(--muted)}
+.cx-pts{font-size:12px;color:var(--muted);white-space:nowrap}
+.cx-crit{font-size:10.5px;color:var(--red);border:1px solid #f3c1c1;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle;font-weight:700}
+.cx-det{padding:6px 16px 14px 144px;font-size:13.5px;line-height:1.5}
+.cx-det ul{padding-left:16px;margin:4px 0}
+.cx-act{margin-top:6px;color:var(--blue-dark);font-weight:600}
+.cx-off{border:1px dashed #cbd6e7;border-radius:14px;padding:18px;color:var(--muted);background:#fbfdff;font-size:14px;line-height:1.5}
+#cxResult .company-result{margin-bottom:18px}
+#cxResult .metric-value{font-size:19px;color:var(--navy)}
+.cx-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.cx-form label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.cx-select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;font:inherit;color:var(--text)}
+.cx-pf-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cx-table-wrap{overflow-x:auto}
+.cx-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cx-table th{text-align:left;color:var(--muted);font-weight:700;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.cx-table td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cx-table tr.sel td{background:var(--blue-soft)}
+.cx-table b{color:var(--navy)}
+.cx-table button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-weight:700;color:var(--blue);cursor:pointer}
+@media(max-width:900px){.cx-stepper{grid-template-columns:1fr}.cx-det{padding-left:16px}}
+@media(max-width:600px){.cx-form{grid-template-columns:1fr}.cx-decision{flex-direction:column;align-items:flex-start}.cx-lim{text-align:left}.cx-check summary{grid-template-columns:76px 30px 1fr}.cx-pts{display:none}}
 </style>
 </head>
 <body>
@@ -146,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <div>
       <div class="eyebrow">AI · Financial Risk</div>
       <h1>AI-аналитика <span>финансовых рисков</span> для банков</h1>
-      <p>FinGuard автоматически анализирует финансовую отчётность, выявляет риски и аномалии и рассчитывает рекомендуемый кредитный лимит компании.</p>
+      <p>FinGuard проверяет достоверность финансовой отчётности заёмщика, выявляет риски и аномалии и рассчитывает рекомендуемый кредитный лимит компании.</p>
       <div class="hero-actions">
         <a href="#analysis" class="btn btn-primary">Начать анализ</a>
         <a href="#how" class="btn btn-secondary">Как это работает</a>
@@ -175,9 +253,38 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="container">
     <div class="section-head">
       <h2>Анализ финансовой отчётности</h2>
-      <p>Загрузите финансовый файл (CSV, Excel или несколько PDF). Система автоматически распознает данные и выполнит ML-анализ.</p>
+      <p>Сначала система проверяет, можно ли доверять отчётности (до 27 проверок и расчёт ПОС), затем по проверенным цифрам оценивает кредитный риск и рассчитывает лимит. По недостоверной отчётности лимит не выдаётся.</p>
     </div>
     <div class="upload-card">
+      <div id="cxPanel">
+        <div class="upload-title">Документы заёмщика</div>
+        <div class="upload-subtitle">Загрузите полный пакет по шаблону FinGuard (отчётность, выписка, ОСВ, карточки счетов, реестр контрактов) — тогда выполнятся все 27 проверок. Также принимаются Excel с основными показателями, CSV по нескольким компаниям и PDF-отчётность: система проверит то, что возможно, и подскажет, каких документов не хватает.</div>
+        <label class="upload-zone cx-zone" id="cxDrop">
+          <div class="upload-icon">↑</div>
+          <strong id="cxFname">Перетащите файлы сюда</strong>
+          <small>.xlsx · .xls · .csv · .pdf (можно несколько PDF)</small><br>
+          <span class="file-button">Выбрать файл(ы) →</span>
+          <input type="file" id="cxFile" accept=".xlsx,.xls,.csv,.pdf" multiple style="display:none">
+        </label>
+        <div class="cx-form">
+          <div><label for="cxLimitInput">Запрошенный кредитный лимит</label>
+            <div class="limit-input-wrap"><input type="number" id="cxLimitInput" value="60000000" min="1" step="1000000"><div class="limit-currency">₸</div></div></div>
+          <div><label for="cxPurpose">Цель кредита</label>
+            <select id="cxPurpose" class="cx-select"><option value="">Не указана</option><option value="ПОС">Пополнение оборотных средств (ПОС)</option><option value="Инвестиции">Инвестиции</option><option value="Рефинансирование">Рефинансирование</option><option value="Другое">Другое</option></select></div>
+        </div>
+        <div class="cx-hint" style="margin-top:6px">Если в файле есть лист «Заявка», используются данные из него.</div>
+        <div class="cx-row">
+          <button class="analyze-btn" id="cxGo" type="button">Запустить проверку</button>
+          <a class="btn btn-secondary" href="/antifraud/api/template">Скачать шаблон</a>
+        </div>
+        <div class="error-box" id="cxErr"></div>
+        <div class="cx-demo-title">Демонстрационные заявки</div>
+        <div class="cx-demo-sub">Обезличенные синтетические данные оптовой компании за 2018–2019 гг. В заявках 3–6 отчётность намеренно фальсифицирована, чтобы показать работу проверок.</div>
+        <div class="cx-demos" id="cxDemos"></div>
+        <div class="cx-loading" id="cxSpin">Шаг 1: проверяем достоверность отчётности… Шаг 2: оцениваем кредитный риск…</div>
+      </div>
+
+      <div id="cxExpress" class="cx-hidden" aria-hidden="true">
       <div class="upload-title">Финансовая отчетность компании</div>
       <div class="upload-subtitle">CSV → Batch ML, Excel/PDF → Умный парсер и единый ML контроллер.</div>
 
@@ -215,6 +322,55 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       </div>
 
       <div class="error-box" id="errorBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cxResult">
+  <div class="container">
+    <div class="result-wrapper">
+      <div class="company-result" id="cxPortfolio" style="display:none">
+        <div class="cx-steptitle"><h3 id="cxPfTitle">Результаты по компаниям</h3></div>
+        <div class="cx-pf-sum" id="cxPfSum"></div>
+        <div class="cx-table-wrap"><table class="cx-table"><thead><tr><th>Компания</th><th>Достоверность отчётности</th><th>Кредитный риск</th><th>Решение</th><th>Лимит</th><th></th></tr></thead><tbody id="cxPfBody"></tbody></table></div>
+      </div>
+      <div class="cx-decision" id="cxDecision"><div><div class="cx-lbl">Итоговое решение</div><div class="cx-dtitle" id="cxDtitle"></div><div class="cx-why" id="cxDwhy"></div></div>
+        <div class="cx-lim"><div class="cx-lbl">Лимит</div><div class="cx-v" id="cxDlimit"></div></div></div>
+      <div class="cx-stepper">
+        <div class="cx-stp" id="cxS1"><div class="cx-n">1</div><div><b>Проверка достоверности</b><span id="cxS1t"></span></div></div>
+        <div class="cx-stp" id="cxS2"><div class="cx-n">2</div><div><b>Оценка кредитного риска</b><span id="cxS2t"></span></div></div>
+        <div class="cx-stp" id="cxS3"><div class="cx-n">3</div><div><b>Решение и лимит</b><span id="cxS3t"></span></div></div>
+      </div>
+
+      <div class="company-result">
+        <div class="cx-steptitle"><div class="cx-n">1</div><h3>Проверка достоверности отчётности</h3></div>
+        <div class="company-top">
+          <div><div class="company-name" id="cxTitle"></div><div class="company-sub" id="cxMeta"></div></div>
+          <div class="company-score"><div class="score" id="cxRisk"></div><span class="badge" id="cxVerdict"></span></div>
+        </div>
+        <div class="cx-scale"><i id="cxMarker"></i></div>
+        <div class="cx-ticks"><span>0 · продолжать</span><span>25 · доп. проверка</span><span>55 · остановить</span><span>100</span></div>
+        <div class="cx-warn" id="cxMissing" style="display:none"></div>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-label">Риск фальсификации</div><div class="metric-value" id="cxRisk2"></div><div class="cx-sub" id="cxVerdict2"></div></div>
+          <div class="metric"><div class="metric-label">Сработавшие проверки</div><div class="metric-value" id="cxCnt"></div><div class="cx-sub" id="cxCntSub"></div></div>
+          <div class="metric"><div class="metric-label">Потребность в оборотных средствах</div><div class="metric-value" id="cxPos"></div><div class="cx-sub" id="cxPosSub"></div></div>
+          <div class="metric"><div class="metric-label">Лимит по ПОС</div><div class="metric-value" id="cxLimit"></div><div class="cx-sub" id="cxLimitSub"></div></div>
+        </div>
+        <div class="result-columns">
+          <div class="result-box"><h4>Что запросить у заёмщика до решения</h4><ol id="cxActions" style="padding-left:19px;margin:0"></ol></div>
+          <div class="result-box"><h4>Расчёт ПОС</h4><table class="cx-pos" id="cxPosTable"></table>
+            <div class="cx-hint">ПОС = Итоговые затраты / 365 × Финансовый цикл − СОК; фин. цикл = оборот ТМЗ + оборот ДЗ − оборот КЗ; СОК = текущие активы − текущие обязательства.</div></div>
+        </div>
+        <div id="cxGroups"></div>
+      </div>
+
+      <div class="company-result">
+        <div class="cx-steptitle"><div class="cx-n">2</div><h3>Оценка кредитного риска</h3></div>
+        <div id="cxStep2"></div>
+        <details class="raw-response"><summary>Показать полный JSON-ответ</summary><pre id="cxJson"></pre></details>
+      </div>
     </div>
   </div>
 </section>
@@ -239,9 +395,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <p>От загрузки отчётности до готового риск-профиля.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="step-number">1</div><h3>Загрузка</h3><p>Загрузите финансовую отчётность (включая сканы PDF, Excel и CSV).</p></div>
-      <div class="step"><div class="step-number">2</div><h3>AI-анализ</h3><p>ML-модели и парсеры извлекают показатели, выявляют риски и аномалии.</p></div>
-      <div class="step"><div class="step-number">3</div><h3>Решение</h3><p>Система формирует риск-профиль и рекомендуемый кредитный лимит.</p></div>
+      <div class="step"><div class="step-number">1</div><h3>Загрузка</h3><p>Загрузите отчётность: полный пакет по шаблону, Excel, CSV по компаниям или сканы PDF.</p></div>
+      <div class="step"><div class="step-number">2</div><h3>Проверка и AI-анализ</h3><p>До 27 проверок достоверности отчётности, затем ML-модели оценивают риски, аномалии и вероятность дефолта.</p></div>
+      <div class="step"><div class="step-number">3</div><h3>Решение</h3><p>Итоговое решение и лимит — только по отчётности, прошедшей проверку, со списком документов для запроса.</p></div>
     </div>
   </div>
 </section>
@@ -635,6 +791,187 @@ function esc(v){
   return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
                         .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
+</script>
+<script>
+/* ===== Комплексная проверка: изолированный блок, не использует переменные экспресс-анализа ===== */
+(function(){
+  const g = id => document.getElementById(id);
+  const nf = (x, d=0) => x === null || x === undefined || x === '' || isNaN(Number(x)) ? '—' : Number(x).toLocaleString('ru-RU', {maximumFractionDigits:d, minimumFractionDigits:d});
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const tenge = x => x === null || x === undefined ? '—' : nf(x) + ' ₸';
+  const ST = {PASS:'норма', WARN:'внимание', FAIL:'тревога', SKIP:'нет данных'};
+  const BADGE = {proceed:'badge-low', review:'badge-medium', stop:'badge-high'};
+  const RISK_RU = {LOW:'Низкий', MEDIUM:'Средний', HIGH:'Высокий'};
+  const riskBadge = l => ({LOW:'badge-low', MEDIUM:'badge-medium', HIGH:'badge-high'})[String(l||'').toUpperCase()] || 'badge-medium';
+  const STP = {proceed:'ok', review:'warn', stop:'bad'};
+
+  /* --- загрузка --- */
+  const drop = g('cxDrop'), file = g('cxFile');
+  file.addEventListener('change', () => { const fs = Array.from(file.files); g('cxFname').textContent = fs.length ? fs.map(f => f.name).join(', ') : 'Перетащите файлы сюда'; drop.classList.toggle('has', fs.length > 0); });
+  ['dragover','dragenter'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('dragover'); }));
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('dragover'); file.files = ev.dataTransfer.files; file.dispatchEvent(new Event('change')); });
+  g('cxGo').addEventListener('click', () => {
+    const fs = Array.from(file.files);
+    if (!fs.length) { err('Сначала выберите файл: шаблон FinGuard, Excel, CSV или PDF.'); return; }
+    const limit = Number(g('cxLimitInput').value);
+    if (!Number.isFinite(limit) || limit <= 0) { err('Укажите корректный кредитный лимит.'); return; }
+    const fd = new FormData();
+    fs.forEach(f => fd.append('files', f));
+    fd.append('requested_limit', String(Math.round(limit)));
+    fd.append('purpose', g('cxPurpose').value);
+    const isPdf = fs.every(f => f.name.toLowerCase().endsWith('.pdf'));
+    g('cxSpin').textContent = isPdf
+      ? 'Распознаём PDF-отчётность… Для больших и отсканированных файлов это может занять несколько минут.'
+      : 'Шаг 1: проверяем достоверность отчётности… Шаг 2: оцениваем кредитный риск…';
+    run(() => fetch('/antifraud/api/complex', {method:'POST', body:fd}));
+  });
+  function err(m){ const e = g('cxErr'); e.classList.toggle('active', !!m); e.style.display = m ? 'block' : 'none'; e.textContent = m || ''; }
+
+  fetch('/antifraud/api/demo').then(r => r.json()).then(list => {
+    g('cxDemos').innerHTML = list.map(d => `<div class="cx-demo"><div><b>${d.id}. ${esc(d.title)}</b><br><a href="/antifraud/api/demo/${d.id}/file">скачать Excel</a></div><button type="button" data-id="${d.id}">Проверить</button></div>`).join('');
+    g('cxDemos').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      g('cxSpin').textContent = 'Шаг 1: проверяем достоверность отчётности… Шаг 2: оцениваем кредитный риск…';
+      run(() => fetch('/antifraud/api/demo/' + b.dataset.id + '/complex'));
+    }));
+  }).catch(() => { g('cxDemos').innerHTML = '<div class="cx-demo-sub">Демонстрационные заявки недоступны.</div>'; });
+
+  let busy = false;
+  async function run(req){
+    if (busy) return;
+    busy = true; g('cxGo').disabled = true;
+    err(''); g('cxSpin').style.display = 'block'; g('cxResult').style.display = 'none';
+    try{
+      const res = await req(); const data = await res.json();
+      if (!res.ok) { err('Не удалось выполнить проверку:\n' + (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail || res.status))); return; }
+      renderResponse(data);
+    } catch(e){ err('Ошибка соединения: ' + e); }
+    finally{ g('cxSpin').style.display = 'none'; busy = false; g('cxGo').disabled = false; }
+  }
+
+  function stp(id, cls, text){ g(id).className = 'cx-stp ' + cls; g(id + 't').textContent = text; }
+
+  let LAST = null;
+  function renderResponse(data){
+    LAST = data;
+    const list = data.companies || [];
+    const pf = g('cxPortfolio');
+    if (list.length > 1){
+      const sm = data.summary || {};
+      g('cxPfTitle').textContent = `Результаты по ${list.length} компаниям · ${data.input_name || ''}`;
+      g('cxPfSum').innerHTML = `<span class="badge badge-low">Можно рассматривать: ${sm.proceed || 0}</span><span class="badge badge-medium">Нужна доп. проверка: ${sm.review || 0}</span><span class="badge badge-high">Остановить: ${sm.stop || 0}</span>`;
+      g('cxPfBody').innerHTML = list.map((c, i) => {
+        const a = c.step1, m = c.step2.available ? c.step2.result || {} : null, d = c.decision;
+        return `<tr data-i="${i}"><td><b>${esc(a.company)}</b><div class="cx-sub">${a.years.join(', ')}</div></td>
+          <td><span class="badge ${BADGE[a.verdict]}">${nf(a.risk_score,1)}</span><div class="cx-sub">${esc(a.verdict_text)}</div></td>
+          <td>${m ? `<span class="badge ${riskBadge(m.risk_level)}">${nf(m.overall_risk_score,1)}</span><div class="cx-sub">PD ${nf(m.pd_12m_percent,1)}%</div>` : `<span class="cx-sub">${c.step2.skipped ? 'не запускалась' : 'недоступна'}</span>`}</td>
+          <td><span class="badge ${BADGE[d.status]}">${esc(d.title)}</span></td>
+          <td><b>${tenge(d.limit_tenge)}</b></td>
+          <td><button type="button" data-i="${i}">Подробнее</button></td></tr>`;
+      }).join('');
+      g('cxPfBody').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        showCompany(Number(b.dataset.i), true);
+      }));
+      pf.style.display = 'block';
+    } else pf.style.display = 'none';
+    showCompany(0, false);
+    g('cxResult').style.display = 'block';
+    (list.length > 1 ? pf : g('cxDecision')).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function showCompany(i, scroll){
+    const c = (LAST.companies || [])[i]; if (!c) return;
+    g('cxPfBody').querySelectorAll('tr').forEach(tr => tr.classList.toggle('sel', Number(tr.dataset.i) === i));
+    renderAll(c);
+    g('cxJson').textContent = JSON.stringify(LAST.companies.length > 1 ? LAST : c, null, 2);
+    if (scroll) g('cxDecision').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function renderAll(data){
+    const a = data.step1, s2 = data.step2, dc = data.decision;
+    renderStep1(a);
+    g('cxDecision').className = 'cx-decision ' + dc.status;
+    g('cxDtitle').textContent = dc.title; g('cxDwhy').textContent = dc.basis; g('cxDlimit').textContent = tenge(dc.limit_tenge);
+    stp('cxS1', STP[a.verdict], `риск ${nf(a.risk_score,1)} · ${a.verdict_text.toLowerCase()}`);
+    if (s2.available){
+      const m = s2.result || {}, lvl = String(m.risk_level).toUpperCase();
+      stp('cxS2', lvl === 'HIGH' ? 'bad' : lvl === 'MEDIUM' ? 'warn' : 'ok', `риск ${nf(m.overall_risk_score,1)} · PD ${nf(m.pd_12m_percent,1)}%`);
+    } else stp('cxS2', 'off', s2.skipped ? 'не запускалась' : 'недоступна');
+    stp('cxS3', STP[dc.status], dc.status === 'stop' ? 'лимит не выдаётся' : 'лимит ' + tenge(dc.limit_tenge));
+    g('cxStep2').innerHTML = s2.available ? step2Html(s2.result || {}, a.company) : `<div class="cx-off">${esc(s2.message)}</div>`;
+  }
+
+    const FACTORS = {
+    debt_to_ebitda: 'Высокая долговая нагрузка (Долг / EBITDA)',
+    current_ratio: 'Низкая текущая ликвидность',
+    revenue_growth: 'Слабая динамика выручки',
+    debt_growth: 'Быстрый рост долга',
+    receivables_growth: 'Быстрый рост дебиторской задолженности',
+    profit_margin: 'Низкая рентабельность продаж',
+  };
+  const factorRu = f => {
+    const m = String(f).match(/^([a-z_]+)\s*=\s*(-?[\d.]+)$/i);
+    if (!m || !FACTORS[m[1]]) { const t = String(f); return t.charAt(0).toUpperCase() + t.slice(1); }
+    const v = Number(m[2]);
+    return `${FACTORS[m[1]]} — риск ${v >= 75 ? 'высокий' : 'средний'} (${Math.round(v)} из 100)`;
+  };
+
+  function step2Html(c, name){
+    const list = xs => Array.isArray(xs) && xs.length ? '<ul>' + xs.map(x => `<li>${esc(factorRu(x))}</li>`).join('') + '</ul>' : '<div class="cx-hint">Нет данных</div>';
+    return `<div class="company-top"><div><div class="company-name">${esc(c.company_name || name || 'Компания')}</div><div class="company-sub">Модель FinGuard: финансовое здоровье, аномалии, вероятность дефолта</div></div>
+      <div class="company-score"><div class="score">${nf(c.overall_risk_score,1)}</div><span class="badge ${riskBadge(c.risk_level)}">${esc(RISK_RU[String(c.risk_level).toUpperCase()] || c.risk_level || '—')}</span></div></div>
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-label">Вероятность дефолта, 12 мес.</div><div class="metric-value">${nf(c.pd_12m_percent,1)}%</div></div>
+        <div class="metric"><div class="metric-label">Финансовый риск</div><div class="metric-value">${esc(RISK_RU[String(c.financial_risk).toUpperCase()] || c.financial_risk || '—')}</div></div>
+        <div class="metric"><div class="metric-label">Запрошенный лимит</div><div class="metric-value">${tenge(c.requested_credit_limit)}</div></div>
+        <div class="metric"><div class="metric-label">Лимит по модели</div><div class="metric-value">${tenge(c.recommended_credit_limit)}</div></div>
+      </div>
+      <div class="result-columns"><div class="result-box"><h4>Основные факторы риска</h4>${list(c.top_risk_factors)}</div>
+        <div class="result-box"><h4>Рекомендуемые действия</h4>${list(c.recommended_actions)}</div></div>`;
+  }
+
+  function renderStep1(r){
+    g('cxTitle').textContent = r.company || 'Компания';
+    g('cxMeta').textContent = `Годы: ${r.years.join(', ')} · цель: ${r.purpose || '—'} · запрошено ${nf(r.requested)} тыс. ₸ · анализ за ${nf(r.elapsed_ms,1)} мс`;
+    g('cxRisk').textContent = nf(r.risk_score, 1);
+    g('cxRisk2').textContent = nf(r.risk_score, 1) + ' / 100';
+    g('cxVerdict2').textContent = r.verdict_text;
+    g('cxMarker').style.left = Math.min(100, r.risk_score) + '%';
+    const v = g('cxVerdict'); v.className = 'badge ' + BADGE[r.verdict]; v.textContent = r.verdict_text;
+    const c = r.counts;
+    g('cxCnt').textContent = `${c.FAIL + c.WARN} из ${r.checks_total - c.SKIP}`;
+    g('cxCntSub').innerHTML = `<b style="color:var(--red)">${c.FAIL} тревога</b> · <b style="color:var(--orange)">${c.WARN} внимание</b> · ${c.PASS} норма · выполнено ${r.checks_total - c.SKIP} из ${r.checks_total} проверок (${r.completeness}%)`;
+    const w = r.working_capital;
+    g('cxPos').textContent = !w.available ? '—' : (w.need > 0 ? nf(w.need) + ' тыс. ₸' : 'не требуется');
+    g('cxPosSub').textContent = !w.available ? (w.message || '') : (w.need > 0 ? `финансовый цикл ${nf(w.financial_cycle,1)} дн.` : `расчёт ${nf(w.need)} тыс. ₸: собственного оборотного капитала хватает`);
+    g('cxLimit').textContent = nf(r.limit.value) + ' тыс. ₸';
+    g('cxLimitSub').textContent = r.limit.basis;
+    const ms = g('cxMissing');
+    ms.style.display = r.missing_documents.length ? 'block' : 'none';
+    ms.textContent = r.missing_documents.length ? 'Не предоставлено: ' + r.missing_documents.join(', ') + '. Часть проверок не выполнена.' : '';
+    g('cxActions').innerHTML = r.actions.length ? r.actions.map(a => `<li>${esc(a)}</li>`).join('') : '<li>Дополнительных документов не требуется.</li>';
+    g('cxPosTable').innerHTML = w.available ? [
+      ['Оборот ТМЗ', nf(w.days_inventory,1) + ' дн.'], ['Оборот ДЗ (без НДС)', nf(w.days_receivables,1) + ' дн.'],
+      ['Оборот КЗ (без НДС)', '− ' + nf(w.days_payables,1) + ' дн.'], ['Финансовый цикл', nf(w.financial_cycle,1) + ' дн.'],
+      ['Итоговые затраты за год', nf(w.total_costs) + ' тыс. ₸'], ['Собственный оборотный капитал', nf(w.own_working_capital) + ' тыс. ₸'],
+      ['Потребность (ПОС)', nf(w.need) + ' тыс. ₸']].map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')
+      : `<tr><td>${esc(w.message)}</td></tr>`;
+    const all = r.checks.concat([r.pos_check]);
+    g('cxGroups').innerHTML = ['A','B','C','D','E','F'].map(k => {
+      const items = all.filter(x => x.group === k); if (!items.length) return '';
+      const n = s => items.filter(x => x.status === s).length;
+      return `<div class="cx-group"><div class="cx-group-h"><h3>${k}. ${esc(r.groups[k])}</h3>
+        <div class="cx-chips">${n('FAIL')?`<span class="cx-st cx-FAIL">${n('FAIL')} тревога</span>`:''}${n('WARN')?`<span class="cx-st cx-WARN">${n('WARN')} внимание</span>`:''}<span>${n('PASS')} из ${items.length} в норме</span></div></div>
+        ${items.map(x => `<details class="cx-check"${x.status==='FAIL'?' open':''}><summary>
+          <span class="cx-st cx-${x.status}">${ST[x.status]}</span><span class="cx-cid">${x.id}</span>
+          <span class="cx-ttl"><b>${esc(x.title)}${x.critical?'<span class="cx-crit">критичная</span>':''}</b><span>${esc(x.message)}</span></span>
+          <span class="cx-pts">${x.points ? '+' + nf(x.points,1) + ' б.' : ''}</span></summary>
+          <div class="cx-det">${x.details.length ? '<ul>' + x.details.map(d => `<li>${esc(d)}</li>`).join('') + '</ul>' : ''}
+          ${x.action ? `<div class="cx-act">→ ${esc(x.action)}</div>` : ''}</div></details>`).join('')}</div>`;
+    }).join('');
+  }
+
+})();
 </script>
 </body>
 </html>
