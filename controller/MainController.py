@@ -9,7 +9,7 @@ import pymupdf as fitz
 import pandas as pd
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,8 +20,12 @@ sys.path.append(str(BASE_DIR))
 from service.PdfService import PdfService
 from service.ExcelService import ExcelService
 from service.pdf_parser.financial_parser import IntelligentFinancialParser
+from antifraud.api import router as antifraud_router
 
 app = FastAPI(title="Financial Reports Uploader")
+
+# Антифрод-модуль: экран /antifraud и API /antifraud/api/...
+app.include_router(antifraud_router)
 
 
 @app.post("/upload/pdf")
@@ -109,6 +113,14 @@ async def upload_financial_excel(
 async def upload_report(file: UploadFile = File(...)):
     result = PdfService.process_upload(file)
     return JSONResponse(content=result)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" '
+           'fill="#2F6FED"/><text x="16" y="23" font-family="Arial" font-weight="900" font-size="20" '
+           'fill="white" text-anchor="middle">F</text></svg>')
+    return Response(content=svg, media_type="image/svg+xml")
 
 
 @app.get("/")
